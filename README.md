@@ -55,16 +55,16 @@ curl -i http://localhost:8080/about
 ## 📸 Screenshots
 
 ### 🏠 Home (`/`)
-![Home page](documentation/home.png)
+![Home page](documentation/home.PNG)
 
 ### ℹ️ About (`/about`)
-![About page](documentation/about.png)
+![About page](documentation/about.PNG)
 
 ### ⚠️ 404 Not Found
-![404 page](documentation/404.png)
+![404 page](documentation/404.PNG)
 
 ### 💻 Terminal
-![Terminal running the server](documentation/terminal.png)
+![Terminal running the server](documentation/terminal.PNG)
 
 ## 📄 License
 
