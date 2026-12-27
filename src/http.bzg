@@ -1,0 +1,81 @@
+// Include the BSL socket library (installed via "bzg install socket")
+include("lib/socket.bzg");
+
+// Builds the status line and headers, then sends them with the body
+function respond(client, status, body) {
+    var response = "HTTP/1.1 " + status + "\r\n"
+        + "Content-Type: text/html\r\n"
+        + "Content-Length: " + sizeof(body) + "\r\n"
+        + "Connection: close\r\n\r\n"
+        + body;
+    socket_write(client, response, sizeof(response));
+}
+
+// Wraps page content in the shared HTML layout
+function page(title, color, content) {
+    return "<!DOCTYPE html><html><head><title>" + title + "</title></head>"
+        + "<body style='font-family:sans-serif;text-align:center;margin-top:80px;'>"
+        + "<h1 style='color:" + color + ";'>" + title + "</h1>"
+        + content
+        + "<p><a href='/'>Home</a> | <a href='/about'>About</a></p>"
+        + "</body></html>";
+}
+
+// 1. Initialize socket
+if (socket_init() < 0) {
+    print("Socket Initialization Failed\n");
+} else {
+    print("Socket Ready\n");
+}
+
+// 2. Create server socket
+var server = socket_create();
+if (server < 0) {
+    print("Socket Creation Failed\n");
+}
+
+// 3. Bind to port 8080
+if (socket_bind(server, 0, 8080) < 0) {
+    print("Socket Bind Failed.\n");
+}
+
+// 4. Listen for incoming connections
+if (socket_listen(server, 5) < 0) {
+    print("socket_listen() Failed.\n");
+}
+
+print("Server running on http://localhost:8080/\n");
+
+while (1) {
+    // 5. Accept a client
+    var client = socket_accept(server);
+    print("Client connected!\n");
+
+    var data = socket_read(client, 1024);
+
+    if (sizeof(data) > 0) {
+        print("Received Request:\n" + data);
+
+        // 6. Get the path from the request line, e.g. "GET /about HTTP/1.1"
+        var match = regex("/.* HTTP/1.1", data);
+        var path = substr(match, 0, sizeof(match) - 9);
+        print("Requested path: " + path + "\n");
+
+        // 7. Route on the exact path
+        if (path == "/") {
+            respond(client, "200 OK", page("Welcome to BSL HTTP Server", "#0f766e",
+                "<p>This is the default landing page served on route '/'.</p>"));
+        } else if (path == "/about") {
+            respond(client, "200 OK", page("About This Project", "#0f766e",
+                "<p>A low-level HTTP server written in Bonezegei Scripting Language using the BSL Socket Library.</p>"));
+        } else {
+            respond(client, "404 Not Found", page("404 - Page Not Found", "#e11d48",
+                "<p>The requested route does not exist on this server.</p>"));
+        }
+    }
+
+    socket_close(client);
+    gc(); // Manual garbage collection
+}
+
+socket_cleanup();

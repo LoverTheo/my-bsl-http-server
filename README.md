@@ -1,0 +1,61 @@
+# BSL HTTP Server
+
+A low-level HTTP web server built from scratch with the Bonezegei Scripting Language (BSL) and the BSL Socket Library.
+
+## Project Description
+
+The server listens on port 8080, reads each raw HTTP request from a TCP socket, checks the requested path, and sends back an HTML response with the matching status line and headers. Its purpose is to show how a web server works underneath web frameworks.
+
+| Route | Status | Page |
+|---|---|---|
+| `/` | 200 OK | Welcome page |
+| `/about` | 200 OK | Project details |
+| Any other path | 404 Not Found | Custom error page |
+
+## Installation and Setup
+
+1. Install [Visual Studio Code](https://code.visualstudio.com/).
+2. In the Extensions tab, install the **Bonezegei Scripting Language Formatter**.
+3. Install the BSL interpreter by following the extension's guide (or the [BSL repository](https://github.com/bonezegei/Bonezegei_Scripting_Language)). On macOS or Android, use GitHub Codespaces and the Linux steps.
+4. Clone this repository and open its folder.
+5. Install the socket library:
+   ```bash
+   bzg install socket
+   ```
+6. Run the server from the repository root:
+   ```bash
+   bonezegei src/http.bzg
+   ```
+7. Stop it with `Ctrl+C`.
+
+## Usage
+
+With the server running, open these in a browser:
+
+- http://localhost:8080/
+- http://localhost:8080/about
+- http://localhost:8080/anything (shows the 404 page)
+
+Or check the headers from a terminal:
+
+```bash
+curl -i http://localhost:8080/about
+```
+
+## Screenshots
+
+### Home (`/`)
+![Home page](documentation/home.png)
+
+### About (`/about`)
+![About page](documentation/about.png)
+
+### 404 Not Found
+![404 page](documentation/404.png)
+
+### Terminal
+![Terminal running the server](documentation/terminal.png)
+
+## License
+
+Released under the [MIT License](LICENSE).
