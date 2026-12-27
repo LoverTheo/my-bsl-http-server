@@ -1,18 +1,28 @@
-# BSL HTTP Server
+<div align="center">
 
-A low-level HTTP web server built from scratch with the Bonezegei Scripting Language (BSL) and the BSL Socket Library.
+# 🌐 BSL HTTP Server
 
-## Project Description
+**A low-level web server built from scratch with raw sockets**
 
-The server listens on port 8080, reads each raw HTTP request from a TCP socket, checks the requested path, and sends back an HTML response with the matching status line and headers. Its purpose is to show how a web server works underneath web frameworks.
+![Language](https://img.shields.io/badge/Language-BSL-0f766e?style=for-the-badge)
+![Port](https://img.shields.io/badge/Port-8080-2563eb?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-e11d48?style=for-the-badge)
+
+</div>
+
+---
+
+## 📖 Project Description
+
+This server is written in the **Bonezegei Scripting Language (BSL)** with the **BSL Socket Library**. It listens on port 8080, reads each raw HTTP request, checks the requested path, and sends back an HTML response with the matching status line and headers. Its purpose is to show how a web server works underneath web frameworks.
 
 | Route | Status | Page |
-|---|---|---|
-| `/` | 200 OK | Welcome page |
-| `/about` | 200 OK | Project details |
-| Any other path | 404 Not Found | Custom error page |
+|:---:|:---:|---|
+| `/` | 🟢 200 OK | Welcome page |
+| `/about` | 🟢 200 OK | Project details |
+| Any other path | 🔴 404 Not Found | Custom error page |
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/).
 2. In the Extensions tab, install the **Bonezegei Scripting Language Formatter**.
@@ -28,7 +38,7 @@ The server listens on port 8080, reads each raw HTTP request from a TCP socket, 
    ```
 7. Stop it with `Ctrl+C`.
 
-## Usage
+## 🚀 Usage
 
 With the server running, open these in a browser:
 
@@ -36,26 +46,26 @@ With the server running, open these in a browser:
 - http://localhost:8080/about
 - http://localhost:8080/anything (shows the 404 page)
 
-Or check the headers from a terminal:
+Or check the headers from a terminal (in Windows PowerShell, type `curl.exe`):
 
 ```bash
 curl -i http://localhost:8080/about
 ```
 
-## Screenshots
+## 📸 Screenshots
 
-### Home (`/`)
+### 🏠 Home (`/`)
 ![Home page](documentation/home.png)
 
-### About (`/about`)
+### ℹ️ About (`/about`)
 ![About page](documentation/about.png)
 
-### 404 Not Found
+### ⚠️ 404 Not Found
 ![404 page](documentation/404.png)
 
-### Terminal
+### 💻 Terminal
 ![Terminal running the server](documentation/terminal.png)
 
-## License
+## 📄 License
 
 Released under the [MIT License](LICENSE).
